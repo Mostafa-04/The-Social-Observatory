@@ -25,6 +25,7 @@ use App\Http\Controllers\GroupRegistrationController;
 use App\Http\Controllers\ObservatoryContactController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\GroupMigrationCampaignController;
 
 
 
@@ -269,6 +270,12 @@ Route::post('/people/send-email', [PersonController::class, 'sendEmail'])
 
         Route::post('/companies/send-email', [CompanyController::class, 'sendEmail'])
             ->name('admin.companies.send-email');
+
+    Route::post('/group-registrations/send-migration-email', [GroupMigrationCampaignController::class, 'sendCampaign'])
+        ->name('group-registrations.send-migration-email');
+ 
+    Route::post('/group-registrations/send-migration-test', [GroupMigrationCampaignController::class, 'sendTest'])
+        ->name('group-registrations.send-migration-test');
 });
 
 

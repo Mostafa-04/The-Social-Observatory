@@ -12,7 +12,7 @@ use App\Http\Controllers\GroupRegistrationController;
 use App\Http\Controllers\IapsSubmissionController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\CompanyRegistrationController;
-
+use App\Http\Controllers\GroupRegistrationWithdrawalController;
 
 
 
@@ -107,3 +107,10 @@ Route::get('/ecosystem/{slug}', [AssociationClientController::class, 'show'])
 
     Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
+
+
+Route::get('/group-registrations/{registration}/withdraw', [GroupRegistrationWithdrawalController::class, 'confirm'])
+    ->name('group-registrations.withdraw.confirm');
+ 
+Route::post('/group-registrations/{registration}/withdraw', [GroupRegistrationWithdrawalController::class, 'withdraw'])
+    ->name('group-registrations.withdraw');
