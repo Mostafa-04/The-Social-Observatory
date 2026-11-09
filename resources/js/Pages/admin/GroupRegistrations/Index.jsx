@@ -10,6 +10,7 @@ import {
     FileSpreadsheet,
     Mail,
     Paperclip,
+    Send,
 } from "lucide-react";
 import AdminLayout from "@/Pages/admin/AdminLayout";
 import Swal from "sweetalert2";
@@ -76,6 +77,7 @@ export default function GroupRegistrationsIndex({
     const [emailMessage, setEmailMessage] = useState("");
     const [emailAttachments, setEmailAttachments] = useState([]);
     const [isSendingEmail, setIsSendingEmail] = useState(false);
+    const [isSendingMigration, setIsSendingMigration] = useState(false);
 
     const rows = registrations?.data ?? [];
     const links = registrations?.links ?? [];
@@ -329,6 +331,39 @@ export default function GroupRegistrationsIndex({
         });
     };
 
+    // --- Envoi de l'email de migration des groupes ---
+
+    const handleSendMigrationEmail = async () => {
+        const result = await Swal.fire({
+            title: 'Envoyer l’email de migration ?',
+            text: 'L’email sera envoyé à toutes les inscriptions actives des 4 groupes MS2030 qui ne l’ont pas encore reçu.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Oui, envoyer',
+            cancelButtonText: 'Annuler',
+            reverseButtons: true,
+        });
+
+        if (!result.isConfirmed) return;
+
+        router.post(
+            route('group-registrations.send-migration-email'),
+            {}, 
+            {
+                preserveScroll: true,
+                onStart: () => setIsSendingMigration(true),
+                onFinish: () => setIsSendingMigration(false),
+                onError: (errors) => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Erreur',
+                        text: Object.values(errors).join(' ') || 'L’envoi a échoué.',
+                    });
+                },
+            }
+        );
+    };
+
     return (
         <AdminLayout>
             <Head title="Inscriptions — Groupes de travail" />
@@ -368,6 +403,24 @@ export default function GroupRegistrationsIndex({
                         >
                             <Upload className="h-4 w-4" />
                             Importer Excel
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleSendMigrationEmail}
+                            disabled={isSendingMigration}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1f2d2d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#324949] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {isSendingMigration ? (
+                                <>
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    Envoi en cours...
+                                </>
+                            ) : (
+                                <>
+                                    <Send className="h-4 w-4" />
+                                    Email de migration
+                                </>
+                            )}
                         </button>
                     </div>
                 </div>
