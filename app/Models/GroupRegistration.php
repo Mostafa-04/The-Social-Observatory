@@ -23,7 +23,23 @@ class GroupRegistration extends Model
         'organisation',
         'role',
         'phone',
+        'status',
+        'declined_at',
+        'migration_email_queued_at',
+        'migration_email_sent_at',
     ];
+
+    protected function casts(): array
+{
+    return [
+        'declined_at' => 'datetime',
+        'migration_email_queued_at' => 'datetime',
+        'migration_email_sent_at' => 'datetime',
+    ];
+}
+
+public const STATUS_ACTIVE = 'active';
+public const STATUS_DECLINED = 'declined';
 
 public const GROUPS = [
     'human_capital' => 'Human Capital & Work',
