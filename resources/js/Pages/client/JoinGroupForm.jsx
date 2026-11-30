@@ -6,21 +6,27 @@ import Nav from "./nav";
 import Footer from "./footer";
 
 // ============================================================
-// Données des groupes
+// Données des 8 groupes de travail
 // ============================================================
 
 const GROUPS = [
+    // ========================================================
+    // THE FIVE VERTICAL PILLARS
+    // ========================================================
+
     {
         value: "human_capital",
         label: "Human Capital & Work",
         description:
-            "Explorer les enjeux liés aux compétences, à l'emploi, à l'entrepreneuriat et aux transformations du monde du travail, en particulier pour les jeunes et les personnes éloignées de l'emploi.",
+            "Explore education, school and career guidance, technical and vocational education and training, lifelong learning, skills development, employability, NEETs and Neo-NEETs, entrepreneurship, and the informal economy, understood as the majority economy.",
         objectives: [
-            "Youth & Skills",
+            "Education & Career Guidance",
+            "Technical & Vocational Education and Training",
+            "Lifelong Learning & Skills Development",
+            "Employability & Labour Market Integration",
             "NEETs & Neo-NEETs",
-            "Employability",
             "Entrepreneurship",
-            "Informal Economy",
+            "Informal Economy & Decent Work",
         ],
     },
 
@@ -28,13 +34,14 @@ const GROUPS = [
         value: "gender_inclusion",
         label: "Gender, Inclusion & Diverse Abilities",
         description:
-            "Promouvoir l'inclusion sociale et économique, l'égalité des chances et la reconnaissance des contributions des femmes, des travailleurs vulnérables et des personnes en situation de handicap.",
+            "Examine women's empowerment, the inclusion of persons with disabilities, vulnerable workers, invisible work and care work, and gender-based violence. Promote equal opportunities, social and economic inclusion, and the recognition and protection of all forms of work.",
         objectives: [
-            "Women’s Empowerment",
-            "Disability Inclusion",
+            "Women's Empowerment",
+            "Disability Inclusion & Accessibility",
             "Vulnerable Workers",
-            "Invisible Workers",
-            "Intergenerational Justice",
+            "Invisible Work & Care Economy",
+            "Gender Equality & Equal Opportunities",
+            "Gender-Based Violence Prevention",
         ],
     },
 
@@ -42,13 +49,14 @@ const GROUPS = [
         value: "health_social_protection",
         label: "Health, Social Protection & Demographic Transitions",
         description:
-            "Analyser les transformations démographiques, les enjeux de santé, les systèmes de protection sociale et les conditions nécessaires au bien-être des populations.",
+            "Analyse public health, social protection systems, demographic dynamics, population ageing, fertility trends, intergenerational solidarity and population well-being. Explore the policies and systems needed to respond to changing demographic and social needs.",
         objectives: [
             "Public Health",
             "Social Protection Systems",
-            "Population Dynamics",
-            "Aging & Fertility",
-            "Well-being",
+            "Demographic Dynamics & Population Transitions",
+            "Ageing & Fertility",
+            "Intergenerational Solidarity",
+            "Population Well-being",
         ],
     },
 
@@ -56,12 +64,13 @@ const GROUPS = [
         value: "mobility_migration",
         label: "Mobility, Migration & Diaspora",
         description:
-            "Étudier les dynamiques de mobilité, de migration et d'urbanisation, ainsi que le rôle des diasporas et les effets des changements climatiques sur les déplacements des populations.",
+            "Study intra-African migration, diaspora engagement, talent circulation, urbanisation and climate-related mobility. Understand the social, economic and demographic dimensions of human mobility and their implications for African societies and territories.",
         objectives: [
             "Intra-African Migration",
-            "Diaspora & Talent",
-            "Urbanization",
-            "Climate-Driven Mobility",
+            "Diaspora & Talent Circulation",
+            "Urbanisation & Human Mobility",
+            "Climate-Induced Mobility",
+            "Migration Policies & Social Integration",
         ],
     },
 
@@ -69,15 +78,67 @@ const GROUPS = [
         value: "governance_democracy",
         label: "Governance, Democracy & the Social Contract",
         description:
-            "Analyser la confiance institutionnelle, la participation citoyenne, la responsabilité publique et les nouvelles formes de dialogue entre l'État et les citoyens.",
+            "Examine trust in institutions, democratic participation and accountability, State–citizen dialogue, civic engagement and youth volunteering. Explore the foundations of legitimate, inclusive and accountable governance and the evolving relationship between institutions and citizens.",
         objectives: [
-            "Institutional Trust & Quality",
+            "Institutional Trust",
             "Democratic Participation & Accountability",
-            "State–Citizen Social Dialogue",
-            "Civic Engagement & Youth Volunteering",
+            "State–Citizen Dialogue",
+            "Civic Engagement",
+            "Youth Volunteering",
+            "The Social Contract",
+        ],
+    },
+
+    // ========================================================
+    // THE THREE CROSS-CUTTING FORCES
+    // ========================================================
+
+    {
+        value: "ai_technology",
+        label: "Artificial Intelligence, Technology & Digital Sovereignty",
+        description:
+            "Explore who produces, owns, controls and benefits from African data. Examine data sovereignty, digital inclusion, platform economies, mobile money and artificial intelligence applied to public services, including whether AI models trained elsewhere can understand and respond to African realities.",
+        objectives: [
+            "Artificial Intelligence & Public Services",
+            "Data Sovereignty & Governance",
+            "Digital Inclusion",
+            "Platform Economy & Mobile Money",
+            "African Data Ownership & Value Creation",
+            "AI & African Realities",
+        ],
+    },
+
+    {
+        value: "climate_sustainability",
+        label: "Climate, Sustainability & Environmental Justice",
+        description:
+            "Examine climate change and environmental challenges in Africa, a continent that contributes the least to global climate change while bearing some of its greatest consequences. Explore climate-induced mobility, food security, green jobs, environmental health and the question of who bears the cost of a transition they did not cause.",
+        objectives: [
+            "Climate Change & Environmental Justice",
+            "Climate-Induced Mobility",
+            "Food Security & Climate Resilience",
+            "Green Jobs & Just Transition",
+            "Environmental Health",
+            "Climate Responsibility & Transition Costs",
+        ],
+    },
+
+    {
+        value: "territories_implementation",
+        label: "Territories, Legitimacy & Implementation",
+        description:
+            "Explore how social challenges and public policies differ across territories. Examine who represents local communities, who holds the legitimacy to define progress, how territories produce their own data, and how public policies are received, adapted, transformed or ignored when implemented on the ground.",
+        objectives: [
+            "Territorial Governance & Representation",
+            "Local Legitimacy & Community Participation",
+            "Territorial Data Production & Ownership",
+            "Public Policy Implementation",
+            "Local Adaptation & Transformation",
+            "Territorial Inequalities & Development",
         ],
     },
 ];
+
 const PRESENTATION_MAX = 250;
 
 // ============================================================

@@ -19,11 +19,16 @@ class ObservatoryContact extends Model
         'registered_at',
         'approved_at',
         'rejected_at',
+        'invitation_queued_at',
+        'invitation_sent_at',
+        'invitation_failed_at',
     ];
 
     protected $casts = [
         'registered_at' => 'datetime',
         'approved_at' => 'datetime',
-        'rejected_at' => 'datetime',
+        'invitation_queued_at' => 'datetime',
+        'invitation_sent_at' => 'datetime',
+        'invitation_failed_at' => 'datetime',
     ];
 }

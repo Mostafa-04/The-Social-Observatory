@@ -26,6 +26,7 @@ use App\Http\Controllers\ObservatoryContactController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\GroupMigrationCampaignController;
+use App\Http\Controllers\Admin\ObservatoryInvitationController;
 
 
 
@@ -276,6 +277,12 @@ Route::post('/people/send-email', [PersonController::class, 'sendEmail'])
  
     Route::post('/group-registrations/send-migration-test', [GroupMigrationCampaignController::class, 'sendTest'])
         ->name('group-registrations.send-migration-test');
+
+
+Route::post(
+    '/admin/observatory/invitations/send',
+    [ObservatoryInvitationController::class, 'send']
+)->name('admin.observatory.invitations.send');
 });
 
 

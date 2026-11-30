@@ -721,6 +721,7 @@ export default function Index({ contacts, flash, filters }) {
     const [importing, setImporting] = useState(false);
     const [adding, setAdding] = useState(false);
     const [sendingEmail, setSendingEmail] = useState(false);
+    const [sendingInvitations, setSendingInvitations] = useState(false);
 
     const [form, setForm] = useState(INITIAL_FORM);
     const [formErrors, setFormErrors] = useState({});
@@ -1245,6 +1246,68 @@ export default function Index({ contacts, flash, filters }) {
     };
 
     /* =====================================================
+   Send group invitations
+===================================================== */
+
+const handleSendInvitations = () => {
+    Swal.fire({
+        ...swalTheme,
+        icon: "question",
+        title: "Envoyer les invitations ?",
+        html: `
+            <div style="text-align:left">
+                <p>
+                    Le système sélectionnera automatiquement les contacts
+                    qui ne sont pas encore inscrits à un groupe de travail.
+                </p>
+                <p style="margin-top:10px">
+                    Les contacts déjà inscrits ou ayant déjà reçu
+                    une invitation seront ignorés.
+                </p>
+            </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Confirmer l'envoi",
+        cancelButtonText: "Annuler",
+    }).then((result) => {
+        if (!result.isConfirmed) {
+            return;
+        }
+
+        setSendingInvitations(true);
+
+        router.post(
+            route("admin.observatory.invitations.send"),
+            {},
+            {
+                preserveScroll: true,
+
+                onSuccess: () => {
+                    toast.fire({
+                        icon: "success",
+                        title: "Les invitations ont été ajoutées à la file d'envoi.",
+                    });
+                },
+
+                onError: () => {
+                    Swal.fire({
+                        ...swalTheme,
+                        icon: "error",
+                        title: "Erreur d'envoi",
+                        text: "Impossible d'ajouter les invitations à la file d'envoi.",
+                        confirmButtonText: "Fermer",
+                    });
+                },
+
+                onFinish: () => {
+                    setSendingInvitations(false);
+                },
+            }
+        );
+    });
+};
+
+    /* =====================================================
        UI helpers
     ===================================================== */
 
@@ -1361,6 +1424,27 @@ export default function Index({ contacts, flash, filters }) {
                             {selectedIds.length > 0 && (
                                 <span>({selectedIds.length})</span>
                             )}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleSendInvitations}
+                            disabled={sendingInvitations}
+                            className="flex items-center gap-1.5 rounded-lg border border-[#BF5429] bg-[#BF5429]/5 px-4 py-2.5 text-[13.5px] font-medium text-[#BF5429] shadow-sm transition hover:bg-[#BF5429]/10 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {sendingInvitations ? (
+                                <Loader2
+                                    size={13}
+                                    strokeWidth={2}
+                                    className="animate-spin"
+                                />
+                            ) : (
+                                <Mail size={13} strokeWidth={2} />
+                            )}
+
+                            {sendingInvitations
+                                ? "Ajout à la file..."
+                                : "Envoyer les invitations"}
                         </button>
 
                         <button
