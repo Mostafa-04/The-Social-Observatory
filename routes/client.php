@@ -13,6 +13,7 @@ use App\Http\Controllers\IapsSubmissionController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\CompanyRegistrationController;
 use App\Http\Controllers\GroupRegistrationWithdrawalController;
+use App\Http\Controllers\GovernanceMemberController;
 
 
 
@@ -114,3 +115,14 @@ Route::get('/group-registrations/{registration}/withdraw', [GroupRegistrationWit
  
 Route::post('/group-registrations/{registration}/withdraw', [GroupRegistrationWithdrawalController::class, 'withdraw'])
     ->name('group-registrations.withdraw');
+
+
+
+
+
+Route::prefix('governance')->name('governance.')->group(function () {
+    Route::get('/register', [GovernanceMemberController::class, 'create'])->name('register');
+    Route::post('/register', [GovernanceMemberController::class, 'store'])->name('store');
+    Route::get('/success/{slug}', [GovernanceMemberController::class, 'success'])->name('success');
+    Route::get('/members/{slug}', [GovernanceMemberController::class, 'show'])->name('public');
+});
