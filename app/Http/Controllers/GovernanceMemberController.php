@@ -277,14 +277,44 @@ class GovernanceMemberController extends Controller
         ]);
     }
 
-    public function show($slug)
+    public function show(string $slug)
     {
-        $member = GovernanceMember::where('slug', $slug)
-            ->where('publication_consent', true)
-            ->firstOrFail();
+        $m = GovernanceMember::where('slug', $slug)->firstOrFail();
+        abort_unless($m->publication_consent, 404);
+
+        // يعوض «Autre» بالنص الذي كتبه العضو
+        $skills = collect($m->skills)
+            ->map(fn ($s) => $s === 'Autre' ? $m->skills_other : $s)
+            ->filter()->values();
+
+        $expertise = collect($m->expertise)
+            ->push($m->expertise_other)
+            ->filter()->unique()->values();
 
         return Inertia::render('client/Governance/PublicProfile', [
-            'member' => $this->memberPayload($member),
+            'member' => [
+                'name' => $m->full_name,
+                'title' => $m->professional_title,
+                'position' => $m->current_position,
+                'organization' => $m->organization,
+                'country' => $m->country,
+                'region' => $m->african_region,
+                'instance' => $m->governance_instance,
+                'committee' => $m->thematic_committee,
+                'availability' => $m->availability,
+                'preferred' => $m->preferred_language,
+                'photo' => $m->photo ? asset('storage/' . $m->photo) : null,
+                'url' => url()->current(),
+                'bio_fr' => $m->biography_fr ?: $m->biography,
+                'bio_en' => $m->biography_en,
+                'bio_long' => $m->biography_long,
+                'expertise' => $expertise,
+                'skills' => $skills,
+                'sectors' => $m->sectors ?? [],
+                'languages' => $m->working_languages ?? [],
+                'linkedin' => $m->linkedin_url,
+                'publications' => $m->publications_url,
+            ],
         ]);
     }
 

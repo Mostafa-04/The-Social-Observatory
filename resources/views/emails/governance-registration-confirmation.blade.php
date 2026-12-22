@@ -271,7 +271,11 @@
                                         <br><br>
                                         <span style="color:#5F6670;">{{ $postEn }}</span>
                                         <br><br>
-                                        <span style="color:#0A66C2;word-break:break-all;">{{ $profileUrl }}</span>
+                                        <br><br>
+                                        <a href="{{ $profileUrl }}" target="_blank"
+                                        style="display:inline-block;background:#0A66C2;border-radius:5px;padding:12px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;">
+                                            عرض ملفي / Voir mon profil
+                                        </a>
                                     </td>
                                 </tr>
                             </table>

@@ -22,14 +22,17 @@ public function envelope(): Envelope
     );
 }
 
-public function content(): Content
-{
-    return new Content(
-        view: 'emails.governance-registration-confirmation',
-        with: [
-            'member'     => $this->member,
-            'profileUrl' => route('governance.public', $this->member->slug),
-        ],
-    );
-}
+    public function content(): Content
+    {
+        $base = rtrim(config('app.url'), '/');
+
+        return new Content(
+            view: 'emails.governance-registration-confirmation',
+            with: [
+                'member'     => $this->member,
+                'profileUrl' => $base . route('governance.public', $this->member->slug, false),
+                'photoUrl'   => $base . '/storage/' . ltrim($this->member->photo, '/'),
+            ],
+        );
+    }
 }
