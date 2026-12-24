@@ -65,6 +65,8 @@ class GovernanceMember extends Model
 
         // Other
         'slug',
+
+        'sectors_other', 'working_language_other', 'no_conflict_of_interest', 'has_disability',
     ];
 
     protected $casts = [
@@ -79,5 +81,7 @@ class GovernanceMember extends Model
         'data_processing_consent' => 'boolean',
         'publication_consent' => 'boolean',
         'communications_consent' => 'boolean',
+        'no_conflict_of_interest' => 'boolean',
+        'has_disability' => 'boolean',
     ];
 }

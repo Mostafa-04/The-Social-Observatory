@@ -8,6 +8,7 @@ const languageNames = {
     pt: "Português",
     sw: "Swahili",
     es: "Español",
+    zgh: "ⵜⴰⵎⴰⵣⵉⵖⵜ / الأمازيغية",
     other: "Autre / Other",
 };
 
@@ -33,14 +34,14 @@ const Tags = ({ items }) => (
 );
 
 const Text = ({ children }) => (
-    <p dir="auto" className="whitespace-pre-line leading-8 text-gray-700">
+    <p dir="auto" className="whitespace-pre-line break-words leading-8 text-gray-700">
         {children}
     </p>
 );
 
 export default function PublicProfile({ member }) {
     const languages = (member.languages ?? []).map((c) => languageNames[c] ?? c);
-    const description = (member.bio_fr || member.bio_en || "").slice(0, 160);
+    const description = (member.bio_fr || "").slice(0, 160);
     const pageTitle = [member.name, member.title].filter(Boolean).join(" - ");
 
     const details = [
@@ -51,7 +52,6 @@ export default function PublicProfile({ member }) {
         ["Pays", member.country],
         ["Région africaine", member.region],
         ["Langue préférée", languageNames[member.preferred] ?? member.preferred],
-        ["Disponibilité", member.availability],
     ].filter(([, value]) => value);
 
     const lists = [
@@ -80,7 +80,7 @@ export default function PublicProfile({ member }) {
             <main className="min-h-screen bg-[#fdf6ee] px-3 py-3 sm:px-6 sm:py-6">
                 <div className="mx-auto max-w-5xl">
                     <img
-                        src="/governance-hero.png"
+                        src="/ww.jpeg"
                         alt="The Social Observatory"
                         className="block h-auto w-full rounded-2xl sm:rounded-3xl"
                     />
@@ -106,15 +106,10 @@ export default function PublicProfile({ member }) {
                         </header>
 
                         <div className="grid gap-x-10 px-6 py-4 sm:px-10 lg:grid-cols-[minmax(0,1fr)_260px]">
-                            <div className="min-w-0 lg:order-1">
+                            <div className="min-w-0">
                                 {member.bio_fr && (
                                     <Block fr="Biographie" en="Biography">
                                         <Text>{member.bio_fr}</Text>
-                                    </Block>
-                                )}
-                                {member.bio_en && (
-                                    <Block fr="Biographie en anglais" en="English biography">
-                                        <Text>{member.bio_en}</Text>
                                     </Block>
                                 )}
                                 {member.bio_long && (
@@ -129,7 +124,7 @@ export default function PublicProfile({ member }) {
                                 ))}
                             </div>
 
-                            <aside className="py-7 lg:order-2">
+                            <aside className="py-7">
                                 <dl className="space-y-4 rounded-xl bg-[#fdf6ee] p-5">
                                     {details.map(([label, value]) => (
                                         <div key={label}>
